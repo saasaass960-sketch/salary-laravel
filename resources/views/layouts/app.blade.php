@@ -22,6 +22,7 @@
     @endphp
     <header class="top">
         <div class="brand">{{ config('app.name') }}</div>
+        <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false">&#9776;</button>
         <nav>
             @foreach ($navItems as [$label, $url, $roles])
                 @if (in_array($role, $roles, true))
@@ -52,5 +53,22 @@
 
     @yield('content')
 </main>
+<script>
+    // copy column titles onto cells, used by the mobile layout
+    document.querySelectorAll('table').forEach(function (table) {
+        var heads = table.querySelectorAll('thead th');
+        table.querySelectorAll('tbody tr').forEach(function (row) {
+            Array.from(row.cells).forEach(function (cell, i) {
+                if (cell.colSpan === 1 && heads[i]) cell.dataset.label = heads[i].textContent.trim();
+            });
+        });
+    });
+</script>
+<script>
+    document.querySelector('.menu-btn')?.addEventListener('click', function () {
+        var open = this.closest('.top').classList.toggle('menu-open');
+        this.setAttribute('aria-expanded', open);
+    });
+</script>
 </body>
 </html>

@@ -1,9 +1,111 @@
-@import 'tailwindcss';
+:root {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --brand: #1d4ed8;
+    --brand-dark: #1e3a8a;
+    --danger: #b91c1c;
+    --ok-bg: #dcfce7; --ok-ink: #166534;
+    --err-bg: #fee2e2; --err-ink: #991b1b;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.45; }
+a { color: var(--brand); }
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+.top { background: var(--brand-dark); color: #fff; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 10px 20px; }
+.top .brand { font-weight: 700; font-size: 1.1rem; }
+.top nav { display: flex; flex-wrap: wrap; gap: 4px; flex: 1; }
+.top nav a { color: #dbe4ff; text-decoration: none; padding: 6px 12px; border-radius: 6px; font-size: .95rem; }
+.top nav a:hover { background: rgba(255,255,255,.12); }
+.top nav a.active { background: #fff; color: var(--brand-dark); font-weight: 600; }
+.top .who { font-size: .9rem; }
+.top .role { background: rgba(255,255,255,.18); padding: 1px 8px; border-radius: 10px; font-size: .78rem; margin: 0 6px; }
+.top .logout { color: #fff; }
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+main { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px; margin-bottom: 20px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+.card h2 { margin: 0 0 14px; font-size: 1.2rem; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.login { max-width: 380px; margin: 70px auto; }
+.muted { color: var(--muted); }
+
+label { display: flex; flex-direction: column; gap: 4px; font-size: .88rem; color: var(--muted); }
+input, select { font: inherit; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: var(--ink); min-width: 0; }
+input:focus, select:focus { outline: 2px solid #93b4ff; border-color: var(--brand); }
+.login form { display: grid; gap: 14px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; align-items: end; }
+form.inline { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin-bottom: 14px; }
+td form.inline { margin: 0; }
+.buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; align-items: center; }
+.grid .buttons { margin: 0; }
+
+.btn { display: inline-block; font: inherit; font-weight: 600; background: var(--brand); color: #fff; border: 0; padding: 9px 16px; border-radius: 6px; cursor: pointer; text-decoration: none; }
+.btn:hover { background: var(--brand-dark); }
+.btn.secondary { background: #e5e7eb; color: var(--ink); }
+.btn.secondary:hover { background: #d1d5db; }
+.btn.danger { background: var(--danger); }
+.btn.danger:hover { background: #7f1d1d; }
+.btn.small { padding: 5px 11px; font-size: .85rem; }
+
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); background: #f9fafb; }
+tfoot th { font-size: .95rem; text-transform: none; color: var(--ink); }
+td.actions, th.actions { text-align: right; white-space: nowrap; }
+td.actions form { display: inline-block; margin-left: 4px; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+input.amount { width: 150px; text-align: right; }
+
+.badge { font-size: .75rem; padding: 2px 9px; border-radius: 10px; font-weight: 600; }
+.badge.open { background: var(--ok-bg); color: var(--ok-ink); }
+.badge.closed { background: #e5e7eb; color: #374151; }
+
+.alert { padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; }
+.alert.ok { background: var(--ok-bg); color: var(--ok-ink); }
+.alert.err { background: var(--err-bg); color: var(--err-ink); }
+
+.logout-btn { background: none; border: 0; color: #fff; font: inherit; text-decoration: underline; cursor: pointer; padding: 0; }
+.alert ul { margin: 0; padding-left: 18px; }
+
+/* ===== Responsive ===== */
+.menu-btn { display: none; }
+@media (max-width: 760px) {
+    .top { padding: 10px 12px; gap: 8px; justify-content: space-between; }
+    .menu-btn { display: block; background: none; border: 0; color: #fff; font-size: 1.6rem; line-height: 1; padding: 4px 8px; cursor: pointer; }
+    .top .brand { flex: 1; }
+    .top nav { display: none; order: 3; flex: 0 0 100%; flex-direction: column; }
+    .top.menu-open nav { display: flex; }
+    .top nav a { padding: 10px 12px; }
+    .top .who { order: 4; flex: 0 0 100%; }
+
+    main { margin: 14px auto; padding: 0 10px; }
+    .card { padding: 14px; }
+    .login { margin: 30px auto; }
+
+    /* 16px stops iOS from zooming into fields */
+    input, select { font-size: 16px; max-width: 100%; }
+    form.inline > input, form.inline > label { flex: 1 1 160px; }
+    .grid { grid-template-columns: 1fr; }
+
+    /* each table row becomes a card */
+    table, tbody, tfoot, tr, td, tfoot th { display: block; width: 100%; }
+    thead { display: none; }
+    tbody tr { border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; margin-bottom: 10px; }
+    td { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 7px 0; overflow-wrap: anywhere; }
+    tbody tr td:last-child { border-bottom: 0; }
+    td[data-label]::before { content: attr(data-label); flex: 0 0 auto; color: var(--muted); font-size: .82rem; }
+    td.num { text-align: right; }
+    td.actions, th.actions { white-space: normal; }
+    td.actions { justify-content: flex-end; flex-wrap: wrap; }
+    td.actions::before { margin-right: auto; }
+    td form.inline { flex: 1; flex-wrap: nowrap; min-width: 0; }
+    td form.inline > input { flex: 1; min-width: 0; }
+    input.amount { width: 140px; }
+
+    tfoot tr { display: flex; justify-content: space-between; }
+    tfoot th { width: auto; border: 0; }
+    tfoot th:empty { display: none; }
 }

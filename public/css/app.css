@@ -69,3 +69,43 @@ input.amount { width: 150px; text-align: right; }
 
 .logout-btn { background: none; border: 0; color: #fff; font: inherit; text-decoration: underline; cursor: pointer; padding: 0; }
 .alert ul { margin: 0; padding-left: 18px; }
+
+/* ===== Responsive ===== */
+.menu-btn { display: none; }
+@media (max-width: 760px) {
+    .top { padding: 10px 12px; gap: 8px; justify-content: space-between; }
+    .menu-btn { display: block; background: none; border: 0; color: #fff; font-size: 1.6rem; line-height: 1; padding: 4px 8px; cursor: pointer; }
+    .top .brand { flex: 1; }
+    .top nav { display: none; order: 3; flex: 0 0 100%; flex-direction: column; }
+    .top.menu-open nav { display: flex; }
+    .top nav a { padding: 10px 12px; }
+    .top .who { order: 4; flex: 0 0 100%; }
+
+    main { margin: 14px auto; padding: 0 10px; }
+    .card { padding: 14px; }
+    .login { margin: 30px auto; }
+
+    /* 16px stops iOS from zooming into fields */
+    input, select { font-size: 16px; max-width: 100%; }
+    form.inline > input, form.inline > label { flex: 1 1 160px; }
+    .grid { grid-template-columns: 1fr; }
+
+    /* each table row becomes a card */
+    table, tbody, tfoot, tr, td, tfoot th { display: block; width: 100%; }
+    thead { display: none; }
+    tbody tr { border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; margin-bottom: 10px; }
+    td { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 7px 0; overflow-wrap: anywhere; }
+    tbody tr td:last-child { border-bottom: 0; }
+    td[data-label]::before { content: attr(data-label); flex: 0 0 auto; color: var(--muted); font-size: .82rem; }
+    td.num { text-align: right; }
+    td.actions, th.actions { white-space: normal; }
+    td.actions { justify-content: flex-end; flex-wrap: wrap; }
+    td.actions::before { margin-right: auto; }
+    td form.inline { flex: 1; flex-wrap: nowrap; min-width: 0; }
+    td form.inline > input { flex: 1; min-width: 0; }
+    input.amount { width: 140px; }
+
+    tfoot tr { display: flex; justify-content: space-between; }
+    tfoot th { width: auto; border: 0; }
+    tfoot th:empty { display: none; }
+}
